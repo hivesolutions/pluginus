@@ -8,11 +8,25 @@ jobs:
         node-version: [16, 17, 18, 19, 20]
     runs-on: ubuntu-latest
     container: node:${{ matrix.node-version }}
+
     steps:
-      - uses: actions/checkout@v4
-      - run: node --version
-      - run: npm install
-      - run: npm install --only=dev
-      - run: npm run build
-      - run: npm run lint
-      - run: npm test
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Show Node.js version
+        run: node --version
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install development dependencies
+        run: npm install --only=dev
+
+      - name: Build project
+        run: npm run build
+
+      - name: Check linting
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test
